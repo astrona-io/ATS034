@@ -6,8 +6,6 @@ exam_objectives:
 
 This playground is a VM (virtual machine) that runs a one-node Kubernetes 1.35 cluster built with kubeadm, the standard tool that installs Kubernetes on a Linux machine. The node is the control plane and also runs the Pods, and it has AppArmor enabled, so you can place seccomp and AppArmor profiles on the node itself.
 
-<!-- astrona:playground:renew -->
-
 Open a shell on the VM. You are logged in as the `student` user, and `kubectl`, the Kubernetes command-line tool, already points at the cluster. Node files belong to root, so run node commands with `sudo`.
 
 ```sh

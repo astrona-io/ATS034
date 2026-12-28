@@ -37,8 +37,6 @@ The diagram shows that the three runtimes differ in what stands between the appl
 
 The playground node has the `runc` and `runsc` handlers, so you can put the two boundaries side by side. Run the commands in a shell on the playground VM (virtual machine), which you open with `astrona ssh astro-ats-034-playground-030-02`. The sandboxed Pod needs a RuntimeClass that maps the name `gvisor` to the handler `runsc`. Save this as `runtimeclass-gvisor.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: node.k8s.io/v1
 kind: RuntimeClass

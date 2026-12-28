@@ -22,8 +22,6 @@ Baseline requires every one of these to be absent or `false`. Restricted keeps t
 
 Create a namespace that enforces Baseline:
 
-<!-- astrona:playground:renew -->
-
 Save this as `namespace-host-demo.yaml`:
 
 ```yaml

@@ -34,8 +34,6 @@ The most specific policy wins: a workload policy overrides the namespace policy,
 
 Before you apply the policy, repeat the request from the client without a sidecar, to see that it works:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n outpost exec drifter -- wget -q -T 3 -O- http://probe.starfleet.svc.cluster.local/
 ```

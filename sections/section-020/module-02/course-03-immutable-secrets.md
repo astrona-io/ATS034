@@ -16,8 +16,6 @@ There is a second effect. The kubelet watches the Secrets that its Pods use, so 
 
 Save this as `secret-practice-frozen.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Secret

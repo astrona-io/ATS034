@@ -22,8 +22,6 @@ For the types other than `Opaque`, the API server checks that the required keys 
 
 **Base64** is a way to write bytes as text. It has no key, so anyone can reverse it. The playground has a Secret called `practice-token` in the `starfleet` namespace. Read its stored value:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet get secret practice-token -o jsonpath='{.data.token}'
 ```

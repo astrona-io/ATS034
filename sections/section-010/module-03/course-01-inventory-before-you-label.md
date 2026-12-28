@@ -10,8 +10,6 @@ A label on a namespace takes effect at once for every new Pod in it. If an appli
 
 The first question is which namespaces are protected. The `-L` option of `kubectl get` adds a column for a label key. List the three mode labels for every namespace:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl get namespaces -L pod-security.kubernetes.io/enforce,pod-security.kubernetes.io/warn,pod-security.kubernetes.io/audit
 ```

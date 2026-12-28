@@ -12,8 +12,6 @@ A private container registry refuses to send an image to a client that does not 
 
 The command `kubectl create secret docker-registry` builds that document for you. The registry address below is a name that does not exist, so nothing is pulled; the exercise only creates the objects. Start with the Secret:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet create secret docker-registry practice-pull --docker-server=registry.example.test --docker-username=practice --docker-password=disposable-pull
 kubectl -n starfleet get secret practice-pull -o jsonpath='{.type}{"\n"}'

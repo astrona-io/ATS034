@@ -10,8 +10,6 @@ Teams often protect the Secret and forget the copies. A password is pasted into 
 
 A ConfigMap stores non-secret settings as plain text. It has no special handling in the API server, and many roles can read it, including roles that cannot read Secrets. The playground has a ConfigMap named `legacy-settings` that holds a disposable credential. Check whether a credential sits in it without printing the value:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet get configmap legacy-settings -o jsonpath='{.data}' | grep -c credential
 ```

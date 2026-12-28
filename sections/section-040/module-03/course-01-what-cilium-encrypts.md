@@ -45,8 +45,6 @@ Choose WireGuard when every node supports it, because Cilium manages the keys. C
 
 The playground places the `probe` pod on the worker node and the `shuttle` pod on the control-plane node, so their traffic crosses between nodes. Check where each pod runs:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl get pods -n starfleet -o wide
 kubectl get pods -n node-tools -o wide

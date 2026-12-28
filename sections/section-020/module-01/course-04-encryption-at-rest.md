@@ -12,8 +12,6 @@ This part shows the gap on the playground first, then writes the configuration f
 
 To prove anything about encryption, you must read `etcd` directly. The API cannot show it, because it always decrypts for you. On the playground, `etcd` runs as a container on the node, and its client tool `etcdctl` is inside that container. The container runtime command `crictl` runs a command in it.
 
-<!-- astrona:playground:renew -->
-
 Open a shell on the VM with `astrona ssh astro-ats-034-playground-020-01`. Define a small helper that reads one key from `etcd` with the client certificates of the node, then create a Secret and read its stored form. The key of a Secret in `etcd` is `/registry/secrets/<namespace>/<name>`:
 
 ```sh

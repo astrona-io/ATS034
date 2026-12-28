@@ -16,8 +16,6 @@ Together they bind a namespace to a node group: the namespace selector forces th
 
 When you cannot change API server flags, use a `ValidatingAdmissionPolicy`. It does not merge anything. It rejects Pods that lack the selector. Save this as `policy-require-tenant-node.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy

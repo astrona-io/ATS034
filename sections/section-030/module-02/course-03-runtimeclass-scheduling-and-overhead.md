@@ -16,8 +16,6 @@ The scheduler then adds the overhead to the Pod's requests when it picks a node.
 
 Run the commands in a shell on the playground VM (virtual machine), which you open with `astrona ssh astro-ats-034-playground-030-02`. The playground cluster has one node, and its containerd has the gVisor handler `runsc`. The class below uses that handler, selects nodes with the label `sandbox: "true"` and adds a fixed overhead. Save this as `runtimeclass-sandboxed.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: node.k8s.io/v1
 kind: RuntimeClass

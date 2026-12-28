@@ -23,8 +23,6 @@ The Cilium agents read the IPsec key from the Secret `cilium-ipsec-keys` in `kub
 
 Create the Secret with a random key from `openssl`:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n kube-system create secret generic cilium-ipsec-keys --from-literal=keys="3+ rfc4106(gcm(aes)) $(openssl rand -hex 20) 128"
 kubectl -n kube-system get secret cilium-ipsec-keys -o jsonpath='{.data.keys}' | base64 -d | cut -d' ' -f1,2,4

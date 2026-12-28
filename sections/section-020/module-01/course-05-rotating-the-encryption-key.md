@@ -12,8 +12,6 @@ The kube-apiserver does the encryption and the decryption, so the rotation happe
 
 An **EncryptionConfiguration** is a file on the control-plane node that tells the kube-apiserver which resources to encrypt and with which provider and keys. The kube-apiserver reads it through the flag `--encryption-provider-config`. The steps below start from a cluster where the kube-apiserver already runs with `--encryption-provider-config=/etc/kubernetes/enc/enc.yaml`. That file has one `aescbc` key named `key1`, and every Secret in `etcd` is stored with the prefix `k8s:enc:aescbc:v1:key1:`. The prefix names the provider (`aescbc`, which is AES, the Advanced Encryption Standard, in CBC, cipher block chaining, mode) and the name of the key that encrypted the value.
 
-<!-- astrona:playground:renew -->
-
 Open a shell on the VM (virtual machine) with `astrona ssh astro-ats-034-playground-020-01`. The `etcd` client tool `etcdctl` runs inside the `etcd` container, so define a helper that starts it there with the client certificates of the node. Then list the key names in the configuration file and count the Secrets in `etcd`, all of them and those stored with `key1`:
 
 ```sh

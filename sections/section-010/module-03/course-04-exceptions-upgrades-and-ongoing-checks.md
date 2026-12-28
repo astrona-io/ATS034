@@ -12,8 +12,6 @@ Some workloads cannot meet Baseline: a log collector that reads a `hostPath` dir
 
 Save this as `namespace-node-agents.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Namespace

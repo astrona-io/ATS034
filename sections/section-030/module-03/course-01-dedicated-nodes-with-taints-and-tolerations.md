@@ -27,8 +27,6 @@ The diagram shows that the selector and the toleration both come from the tenant
 
 Label the worker node for the tenant `tenant-c`:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl label node astro-ats-034-playground-030-03-worker tenant=tenant-c
 ```

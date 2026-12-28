@@ -24,8 +24,6 @@ Traffic to a Service is rewritten to a Pod address before the plugin checks the 
 
 Create a namespace with two Pods: `token-default`, which uses the defaults, and `token-off`, which turns off the token mount. Save this as `pods-network-demo.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Namespace

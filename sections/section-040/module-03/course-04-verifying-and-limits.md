@@ -10,8 +10,6 @@ A Helm value and a running agent are not proof that packets are encrypted. One a
 
 A check of one agent says nothing about the others. A short loop runs the same command in every agent pod. The pods have the label `k8s-app=cilium`, and the name of the node is in the pod spec:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 for agent_pod in $(kubectl -n kube-system get pods -l k8s-app=cilium -o name); do
   echo "== $agent_pod on $(kubectl -n kube-system get $agent_pod -o jsonpath='{.spec.nodeName}')"

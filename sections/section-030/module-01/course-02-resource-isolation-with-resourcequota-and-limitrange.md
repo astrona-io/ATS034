@@ -18,8 +18,6 @@ The two objects work together. If a quota covers `requests.memory` or `limits.me
 
 Save this as `namespace-quota-demo.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Namespace

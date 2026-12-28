@@ -37,8 +37,6 @@ The root of trust is the CA certificate that signs the workload certificates. By
 
 Envoy has an administration interface, and `pilot-agent` can query it from inside the `istio-proxy` container. Ask the `shuttle` sidecar for its certificates:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet exec shuttle -c istio-proxy -- pilot-agent request GET certs
 ```

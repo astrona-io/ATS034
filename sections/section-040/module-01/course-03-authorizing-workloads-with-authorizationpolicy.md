@@ -28,8 +28,6 @@ A rule has `from` (the source: `principals`, `namespaces`, `ipBlocks`), `to` (th
 
 Create a ServiceAccount and a client Pod that uses it. Save this as `bridge-client.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: ServiceAccount

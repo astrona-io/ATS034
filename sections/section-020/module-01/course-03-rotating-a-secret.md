@@ -17,8 +17,6 @@ A mount with `subPath` and a Secret marked `immutable: true` never change. An im
 
 ## Rotate and watch
 
-<!-- astrona:playground:renew -->
-
 Start a Pod that consumes `practice-token` both ways. Save this as `pod-rotation-reader.yaml`:
 
 ```yaml

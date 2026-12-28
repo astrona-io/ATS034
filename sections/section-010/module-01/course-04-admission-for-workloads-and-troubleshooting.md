@@ -24,8 +24,6 @@ The diagram shows that the rejection is an event on the ReplicaSet, not an error
 
 ## Follow a rejected Deployment
 
-<!-- astrona:playground:renew -->
-
 Save this as `namespace-rollout-demo.yaml`:
 
 ```yaml

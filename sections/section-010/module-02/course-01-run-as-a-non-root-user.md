@@ -18,8 +18,6 @@ The field `fsGroup` handles files. It names a group ID that the kubelet applies 
 
 Create a namespace for the examples:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl create namespace users-demo
 ```
