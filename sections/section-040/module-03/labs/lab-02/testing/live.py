@@ -35,8 +35,20 @@ def expect_probe_reply():
     output = (result.stdout + result.stderr).strip()
     assert result.returncode == 0 and 'probe-reply' in output, 'The shuttle pod must get probe-reply from ' + PROBE + ' but got: ' + (output or 'no output')
 
+
+def error_count(pod):
+    """Errors adds up kernel counters that never go back down, so only a rise matters."""
+    node = pod['spec']['nodeName']
+    status = encrypt_status(pod)
+    assert re.search(r'Encryption:\s*IPsec', status), 'The Cilium agent on ' + node + ' does not report Encryption: IPsec'
+    count = re.search(r'Errors:\s*(\d+)', status)
+    assert count, 'The Cilium agent on ' + node + ' does not report an IPsec error count'
+    return int(count.group(1))
+
+
 S = 'starfleet-034-040-03-02'
 PROBE = 'http://probe.' + S + '.svc.cluster.local:8080/'
+REQUESTS = 'i=0; while [ $i -lt 8 ]; do wget -q -T 2 -O- ' + PROBE + '; i=$((i+1)); sleep 0.5; done'
 
 def secret_key():
     """Parse the key line. Never print it: assertion messages name fields, not values."""
@@ -64,14 +76,19 @@ if wants('key-rotated'):
     rotated_spi()
 if wants('agents-use-new-key'):
     spi = rotated_spi()
-    for pod in agents():
+    pods = agents()
+    for pod in pods:
         node = pod['spec']['nodeName']
-        status = encrypt_status(pod)
-        assert re.search(r'Encryption:\s*IPsec', status), 'The Cilium agent on ' + node + ' does not report Encryption: IPsec'
-        assert re.search(r'Errors:\s*0\b', status), 'The Cilium agent on ' + node + ' reports IPsec errors'
         spis = {int(value, 16) for value in re.findall(r'spi (0x[0-9a-f]+)', agent_exec(pod, 'ip', 'xfrm', 'state'))}
         assert spi in spis, 'Node ' + node + ' has no IPsec security association with the new SPI ' + str(spi) + ' yet'
+    # A few packets can fail while the nodes switch keys at different moments.
+    # Compare the counts before and after requests that cross the nodes.
+    before = [error_count(pod) for pod in pods]
+    command(['kubectl', '-n', S, 'exec', 'shuttle', '-c', 'client', '--', 'sh', '-c', REQUESTS], success=False)
     expect_probe_reply()
+    for pod, count in zip(pods, before):
+        now = error_count(pod)
+        assert now <= count, 'The IPsec error count of the Cilium agent on ' + pod['spec']['nodeName'] + ' is still rising, from ' + str(count) + ' to ' + str(now)
 
 
 # Reads every frame on eth0 of the node for the given number of seconds and
@@ -99,7 +116,6 @@ while time.time() < end:
     spis[spi] = spis.get(spi, 0) + 1
 print(json.dumps({'frames': frames, 'plain': plain, 'esp': spis}))
 """
-REQUESTS = 'i=0; while [ $i -lt 8 ]; do wget -q -T 2 -O- ' + PROBE + '; i=$((i+1)); sleep 0.5; done'
 
 
 def capture_cross_node_traffic():

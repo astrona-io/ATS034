@@ -36,7 +36,7 @@ kubectl -n kube-system get pods -l k8s-app=cilium -o wide
 kubectl -n kube-system exec <cilium-pod> -c cilium-agent -- cilium-dbg encrypt status
 ```
 
-During the change `Keys in use` grows, for example from 4 to 8, because the old and the new SAs exist together. `Errors` must stay at `0`. The SAs themselves are in the kernel. The output of `ip xfrm state` also contains the keys, so print only the SPI numbers:
+During the change `Keys in use` grows, for example from 4 to 8, because the old and the new SAs exist together. `Errors` is usually `0`. It adds up kernel counters that never go back down, so a few packets that fail while the two nodes switch keys at different moments leave it above `0` for good. That is no problem as long as the number stops rising. Note the number for each agent. The SAs themselves are in the kernel. The output of `ip xfrm state` also contains the keys, so print only the SPI numbers:
 
 ```sh
 kubectl -n kube-system exec <cilium-pod> -c cilium-agent -- ip xfrm state | grep -o 'spi 0x[0-9a-f]*' | sort | uniq -c
@@ -48,7 +48,7 @@ The new SPI appears as `spi 0x00000004`. Finally, send a request across the node
 kubectl -n starfleet-034-040-03-02 exec shuttle -c client -- wget -q -T 3 -O- http://probe.starfleet-034-040-03-02.svc.cluster.local:8080/
 ```
 
-The reply is `probe-reply`, so the traffic kept flowing through the rotation.
+The reply is `probe-reply`, so the nodes can decrypt each other's packets. Run `cilium-dbg encrypt status` on each agent again: `Errors` must show the same number as before. If it keeps rising, check that both nodes list the new SPI: they may still hold different keys.
 
 A security association with SPI 4 in the kernel does not yet prove that the packets use it. The proof is on the wire: a packet capture on `eth0` of the worker node. The kind nodes have no `tcpdump`, so `kubectl debug node/...` starts a debugging pod on the node. With `--profile=sysadmin` the pod runs privileged in the network namespace of the node, so it sees the packets of `eth0` and not those of a pod. Start a capture of 10 ESP packets, which stops after at most 20 seconds:
 

@@ -48,7 +48,7 @@ validation:
     source: validation/validate-key-rotated.sh
     points: 1
   - name: agents-use-new-key
-    description: "Every Cilium agent reports IPsec with no errors and its node has security associations with the new SPI, and the shuttle pod still gets probe-reply from the probe Service on the other node"
+    description: "Every Cilium agent reports IPsec, its error count does not rise during requests, its node has security associations with the new SPI, and the shuttle pod still gets probe-reply from the probe Service on the other node"
     type: file
     source: validation/validate-agents-use-new-key.sh
     points: 1
