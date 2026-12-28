@@ -61,7 +61,7 @@ kubectl -n kube-system rollout restart daemonset/cilium
 kubectl -n kube-system rollout status daemonset/cilium --timeout=300s
 ```
 
-Each agent now reports `Encryption: IPsec` and `Errors: 0`. To rotate, write a new key with a higher SPI (security parameter index, the number that names the key). The agents load it without a restart, about one minute later:
+Each agent now reports `Encryption: IPsec` and normally `Errors: 0`. A small number that does not rise is also fine: a few packets can fail while the nodes change over. To rotate, write a new key with a higher SPI (security parameter index, the number that names the key). The agents load it without a restart, about one minute later:
 
 ```sh
 kubectl -n kube-system patch secret cilium-ipsec-keys -p "{\"stringData\":{\"keys\":\"4+ rfc4106(gcm(aes)) $(openssl rand -hex 20) 128\"}}"

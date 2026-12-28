@@ -36,6 +36,37 @@ expect_probe_reply() {
   return 1
 }
 
+# Prints one line per agent: the pod name and its IPsec error count.
+error_counts() {
+  local pod status count
+  for pod in $(agent_pods); do
+    status=$(kubectl -n kube-system exec "$pod" -c cilium-agent -- cilium-dbg encrypt status) || return 1
+    count=$(sed -n 's/^Errors:[[:space:]]*\([0-9][0-9]*\).*/\1/p' <<<"$status")
+    [ -n "$count" ] || { printf 'FAIL: %s reports no IPsec error count\n' "$pod" >&2; return 1; }
+    printf '%s %s\n' "$pod" "$count"
+  done
+}
+
+# Errors adds up kernel counters that never go back down, and a few packets can
+# fail while the nodes switch keys. So the counts may be above 0, but they must
+# stop rising while requests cross the nodes.
+expect_steady_errors() {
+  local before after attempt request
+  for attempt in $(seq 1 6); do
+    before=$(error_counts) || return 1
+    for request in 1 2 3 4 5; do
+      expect_probe_reply || return 1
+      sleep 1
+    done
+    after=$(error_counts) || return 1
+    printf 'IPsec error counts:\n%s\n' "$after"
+    [ -n "$after" ] && [ "$before" = "$after" ] && return 0
+    sleep 5
+  done
+  printf 'FAIL: the IPsec error counts keep rising\n' >&2
+  return 1
+}
+
 count_spi_on_every_node() {
   local spi=$1 pod
   for pod in $(agent_pods); do
@@ -69,7 +100,7 @@ kubectl -n kube-system create secret generic cilium-ipsec-keys \
 kubectl -n kube-system get secret cilium-ipsec-keys -o jsonpath='{.data.keys}' | base64 -d | cut -d' ' -f1,2,4
 upgrade_encryption --set encryption.type=ipsec
 expect_on_every_agent 'Encryption:[[:space:]]*IPsec'
-expect_on_every_agent 'Errors:[[:space:]]*0'
+expect_steady_errors
 count_spi_on_every_node 0x00000003
 expect_probe_reply
 
@@ -82,6 +113,6 @@ for attempt in $(seq 1 48); do
   sleep 5
 done
 [ "$rotated" = yes ] || { echo 'FAIL: the agents did not load SPI 4 within 4 minutes' >&2; exit 1; }
-expect_on_every_agent 'Errors:[[:space:]]*0'
+expect_steady_errors
 expect_probe_reply
 echo "smoke test passed"

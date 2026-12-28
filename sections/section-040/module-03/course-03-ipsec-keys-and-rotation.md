@@ -56,7 +56,7 @@ Max Seq. Number: N/A
 Errors: 0
 ```
 
-`Keys in use` counts the security associations that the agent installed in the kernel. `Errors` counts packets that the kernel could not encrypt or decrypt, for example because the two nodes hold different keys. It must stay at 0.
+`Keys in use` counts the security associations that the agent installed in the kernel. `Errors` counts packets that the kernel could not encrypt or decrypt, for example because the two nodes hold different keys. The number adds up kernel counters that never go back down. A few packets can fail while the nodes change keys at different moments, so a number above 0 is not always a problem. A number that keeps rising is.
 
 The security associations themselves are in the kernel of each node. `ip xfrm state` lists them, and it also prints the keys, so always filter its output:
 
