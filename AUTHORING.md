@@ -8,8 +8,8 @@ The map records assessed outcomes; a live workflow run supplies verification.
 
 Place each lab immediately after the lesson that teaches its graded skill. Keep
 lessons self-contained and explain the responsible component, the inspection,
-the bounded change and the evidence of success. Preserve playground start,
-renew and destroy markers. Course pages end with their specific common pitfalls;
+the bounded change and the evidence of success. Preserve playground start
+and destroy markers. Course pages end with their specific common pitfalls;
 the platform inserts the registered lab afterwards.
 
 Default to three to five related tasks and 10–15 minutes of student work. Existing
