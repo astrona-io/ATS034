@@ -30,7 +30,7 @@ The namespace `starfleet-034-040-03-02` runs the pod `probe` on the worker node,
 ## Tasks
 
 1. Replace the key in the Secret `cilium-ipsec-keys` with a new random key. Use a higher SPI than the current one and keep the same format.
-2. Wait until the Cilium agents on both nodes use the new key, with no IPsec errors.
+2. Wait until the Cilium agents on both nodes use the new key and their IPsec error count no longer rises.
 3. The `shuttle` pod must still get `probe-reply` from `http://probe.starfleet-034-040-03-02.svc.cluster.local:8080/`.
 4. On `eth0` of the worker node, the traffic between `shuttle` and `probe` must be ESP (Encapsulating Security Payload, the encrypted IPsec packet format) with the new SPI only. No packet may still carry SPI 3, and the text `probe-reply` must never appear there in plain text.
 5. Never print the key itself in your terminal.
@@ -47,13 +47,13 @@ kubectl -n kube-system get pods -l k8s-app=cilium -o wide
 kubectl -n kube-system exec <cilium-pod> -c cilium-agent -- cilium-dbg encrypt status
 ```
 
-Each agent must report `Encryption: IPsec` and `Errors: 0`. Then send one request across the nodes:
+Each agent must report `Encryption: IPsec`. `Errors` may be above 0 after the rotation, but it must not rise when you send requests. Send one request across the nodes:
 
 ```sh
 kubectl -n starfleet-034-040-03-02 exec shuttle -c client -- wget -q -T 3 -O- http://probe.starfleet-034-040-03-02.svc.cluster.local:8080/
 ```
 
-The command must print `probe-reply`. Finally, capture ESP packets on the worker node with a debugging pod in the network namespace of the node, send the request again while the capture runs, and read the capture:
+The command must print `probe-reply`. Run `cilium-dbg encrypt status` again and compare `Errors`. Finally, capture ESP packets on the worker node with a debugging pod in the network namespace of the node, send the request again while the capture runs, and read the capture:
 
 ```sh
 WORKER_NODE=$(kubectl -n starfleet-034-040-03-02 get pod probe -o jsonpath='{.spec.nodeName}')
