@@ -28,8 +28,6 @@ The values reach the agents through the ConfigMap `cilium-config` in `kube-syste
 
 Change the release and keep its other values with `--reuse-values`. Without that flag, `helm upgrade` takes the chart defaults for every value you do not set again:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 helm upgrade cilium cilium --repo https://helm.cilium.io --version 1.20.4 --namespace kube-system --reuse-values --set encryption.enabled=true --set encryption.type=wireguard
 ```

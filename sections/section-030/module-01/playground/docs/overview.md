@@ -11,8 +11,6 @@ This playground is a private `kind` cluster for the tenant isolation module. `ki
 
 A kubeconfig is the file that tells kubectl, the Kubernetes command-line tool, which cluster to use and with which credentials. Point kubectl at the playground and check the context before you change anything:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-034-playground-030-01)"
 test "$(kubectl config current-context)" = "kind-astro-ats-034-playground-030-01" || exit 1

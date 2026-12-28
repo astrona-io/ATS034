@@ -20,8 +20,6 @@ The three modes are independent. A namespace can enforce Baseline, and warn and 
 
 ## See the modes work
 
-<!-- astrona:playground:renew -->
-
 Save this as `namespace-modes-demo.yaml`:
 
 ```yaml

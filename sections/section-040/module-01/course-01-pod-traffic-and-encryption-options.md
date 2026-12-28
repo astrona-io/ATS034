@@ -20,8 +20,6 @@ Encryption makes the content unreadable to them. **mTLS** (mutual Transport Laye
 
 Check that the application Pods in `starfleet` run a sidecar. A **sidecar proxy** is an extra container in the Pod, here Envoy, that intercepts the Pod's incoming and outgoing traffic.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet get pods -l app=probe -o jsonpath='{.items[0].spec.initContainers[*].name} {.items[0].spec.containers[*].name}{"\n"}'
 kubectl get namespace starfleet --show-labels

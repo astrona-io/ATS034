@@ -16,8 +16,6 @@ A fourth kind, a packet capture on the node, proves the wire format, and it is t
 
 The commands below need the policies `namespace-strict` and `legacy-permissive` applied in `starfleet`. Send one request from each kind of client:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet exec shuttle -c client -- wget -q -T 3 -O- http://probe.starfleet.svc.cluster.local/
 kubectl -n outpost exec drifter -- wget -q -T 3 -O- http://probe.starfleet.svc.cluster.local/

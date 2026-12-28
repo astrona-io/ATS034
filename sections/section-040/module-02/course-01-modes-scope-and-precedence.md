@@ -44,8 +44,6 @@ The diagram shows the order in which a more specific policy replaces a wider one
 
 Confirm that no policy exists yet. The mesh then runs in `PERMISSIVE` mode:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl get peerauthentication -A
 kubectl -n outpost exec drifter -- wget -q -T 3 -O- http://probe.starfleet.svc.cluster.local/

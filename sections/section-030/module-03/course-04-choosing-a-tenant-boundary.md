@@ -23,8 +23,6 @@ Several resources reach across tenants even on dedicated nodes. A `hostPath` vol
 
 Check what runs on the dedicated node. This lists every Pod on it, across all namespaces:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl get pods --all-namespaces --field-selector spec.nodeName=astro-ats-034-playground-030-03-worker
 ```

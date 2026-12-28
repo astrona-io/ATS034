@@ -8,8 +8,6 @@ This playground is a kind cluster with two nodes and Istio 1.30.5. This practice
 
 Use a host shell with the private kubeconfig for this playground. A kubeconfig is the file that tells kubectl, the Kubernetes command-line tool, which cluster to use.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-034-playground-040-02)"
 test "$(kubectl config current-context)" = "kind-astro-ats-034-playground-040-02" || exit 1

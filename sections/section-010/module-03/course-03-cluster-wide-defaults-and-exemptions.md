@@ -50,8 +50,6 @@ On a self-managed cluster built with `kubeadm`, the API server runs as a static 
 
 Read the flags of the API server in the playground. The Pod has the label `component=kube-apiserver`:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n kube-system get pods -l component=kube-apiserver -o jsonpath='{.items[0].spec.containers[0].command}' | tr ',' '\n' | grep -E 'admission|enable'
 ```

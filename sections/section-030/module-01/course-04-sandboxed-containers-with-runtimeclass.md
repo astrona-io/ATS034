@@ -19,8 +19,6 @@ Both integrate with the container runtime (containerd or CRI-O) as an additional
 
 A **RuntimeClass** is a cluster-scoped object that maps a name to a runtime handler. A Pod selects it with `spec.runtimeClassName`. The kubelet then asks the container runtime to create the Pod sandbox with that handler. Save this as `runtimeclass-gvisor.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: node.k8s.io/v1
 kind: RuntimeClass

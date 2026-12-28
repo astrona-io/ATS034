@@ -6,8 +6,6 @@ exam_objectives:
 
 This playground is a VM (virtual machine) that runs a one-node Kubernetes 1.35 cluster built with kubeadm. The node is the control plane and also runs the pods, so you can change the kube-apiserver and read its audit log on the node. The namespace `starfleet` holds the `shuttle` pod, the Secret `practice-token` and the ConfigMap `legacy-settings`, which stores the disposable credential `disposable-v1`. The namespace `outpost` holds the `drifter` pod.
 
-<!-- astrona:playground:renew -->
-
 Open a shell on the VM. You are logged in as the `student` user, and `kubectl` already points at the cluster. Node files and processes belong to root, so run node commands with `sudo`.
 
 ```sh

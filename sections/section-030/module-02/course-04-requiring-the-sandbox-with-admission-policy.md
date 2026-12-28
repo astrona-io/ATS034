@@ -12,8 +12,6 @@ A **ValidatingAdmissionPolicy** is a built-in admission rule that the API server
 
 Run the commands in a shell on the playground VM (virtual machine), which you open with `astrona ssh astro-ats-034-playground-030-02`. The policy requires the class name `sandboxed`, and that class must exist, because the RuntimeClass admission plugin rejects a Pod that names a missing class. The class maps to the gVisor handler `runsc`, adds a fixed overhead and selects nodes with the label `sandbox: "true"`. Save this as `runtimeclass-sandboxed.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: node.k8s.io/v1
 kind: RuntimeClass

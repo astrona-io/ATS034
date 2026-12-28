@@ -30,8 +30,6 @@ The diagram shows that the Kubernetes object only supplies a string, and that co
 
 The handler names live in the containerd configuration on the node, so you need a shell on the node. Open one on the playground VM (virtual machine) and check that kubectl uses the playground cluster:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 astrona ssh astro-ats-034-playground-030-02
 kubectl config current-context

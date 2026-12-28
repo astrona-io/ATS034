@@ -31,8 +31,6 @@ The diagram shows that a plain-text client either gets a sidecar or an exception
 
 Start with the current state. The playground has a `legacy` workload next to `probe`. List the container names of every Pod in `starfleet`:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.initContainers[*].name}{"\t"}{.spec.containers[*].name}{"\n"}{end}'
 kubectl -n starfleet get pods -o wide

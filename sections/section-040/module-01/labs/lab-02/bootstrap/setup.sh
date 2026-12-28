@@ -9,8 +9,8 @@ if [[ "$(kubectl config current-context)" != "$context" ]]; then
   exit 1
 fi
 lab_directory="$(cd "$(dirname "$0")/.." && pwd)"
-helm upgrade --install istio-base base --repo https://istio-release.storage.googleapis.com/charts --version 1.30.5 -n istio-system --create-namespace --wait --timeout 10m
-helm upgrade --install istiod istiod --repo https://istio-release.storage.googleapis.com/charts --version 1.30.5 -n istio-system --wait --timeout 10m
+helm upgrade --install istio-base base --repo https://blob.istio.io/istio-release/charts --version 1.30.5 -n istio-system --create-namespace --wait --timeout 10m
+helm upgrade --install istiod istiod --repo https://blob.istio.io/istio-release/charts --version 1.30.5 --set global.hub=docker.io/istio -n istio-system --wait --timeout 10m
 kubectl -n istio-system rollout status deployment/istiod --timeout=300s
 # The sidecar injector webhook can refuse calls for a few seconds after
 # istiod reports ready, so the apply is retried for up to 2.5 minutes.

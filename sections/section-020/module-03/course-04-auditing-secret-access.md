@@ -19,8 +19,6 @@ A Secret request carries the value in its body. A `create` or `update` request b
 
 Before you change anything, check that the API server in the playground writes no audit log yet. Open a shell on the VM with `astrona ssh astro-ats-034-playground-020-03`, then look for audit flags in the running process:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 ps -ef | grep -o -- '--audit-[a-z-]*=[^ ]*'
 ```

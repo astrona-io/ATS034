@@ -10,8 +10,6 @@ A Secret is only as private as the list of identities that can read it. The most
 
 A Role is a Kubernetes object that lists permissions inside one namespace. Each rule names API groups, resources, verbs and, optionally, `resourceNames`. A rule with `resourceNames` applies only to objects with those names. A RoleBinding connects the Role to a subject, here a ServiceAccount. Create a ServiceAccount, a Role that allows `get` on the Secret `practice-token` and a RoleBinding:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n starfleet create serviceaccount auditor
 kubectl -n starfleet create role secret-getter --verb=get --resource=secrets --resource-name=practice-token

@@ -17,8 +17,6 @@ The kubelet puts the files of a Secret volume on a `tmpfs`, a memory-backed file
 
 ## Deliver one Secret both ways
 
-<!-- astrona:playground:renew -->
-
 Save this as `pod-delivery-reader.yaml`:
 
 ```yaml

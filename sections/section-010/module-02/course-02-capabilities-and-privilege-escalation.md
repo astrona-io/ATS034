@@ -21,8 +21,6 @@ The Baseline profile accepts only a short list of added capabilities: `AUDIT_WRI
 
 Create a namespace without Pod Security labels, so that both Pods below are admitted:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl create namespace caps-demo
 ```

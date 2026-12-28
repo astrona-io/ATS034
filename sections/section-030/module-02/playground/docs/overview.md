@@ -13,8 +13,6 @@ The node runs containerd 2.2, the container runtime that starts the Pods. gVisor
 
 You log in as the `student` user, which has `sudo` and a kubeconfig file for the cluster. A kubeconfig file tells kubectl, the Kubernetes command-line tool, which cluster to use and which credentials to send.
 
-<!-- astrona:playground:renew -->
-
 ```sh
 astrona ssh astro-ats-034-playground-030-02
 kubectl config current-context

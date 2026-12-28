@@ -26,8 +26,6 @@ A namespace does not separate these things:
 
 Create a namespace for a tenant with a restricted Pod Security profile. Save this as `namespace-tenant-demo.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Namespace

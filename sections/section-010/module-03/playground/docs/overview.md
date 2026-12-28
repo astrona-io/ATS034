@@ -6,8 +6,6 @@ exam_objectives:
 
 Work in a shell on your own computer. `kubectl`, the Kubernetes command-line tool, normally already points at the playground cluster after the playground starts. A kubeconfig is the file that tells `kubectl` which cluster to use and which credentials to send. To be sure that you work on the playground and not on another cluster, select the playground's kubeconfig and check the context:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 export KUBECONFIG="$(astrona kubeconfig ats-034-playground-010-03)"
 test "$(kubectl config current-context)" = "kind-astro-ats-034-playground-010-03" || exit 1

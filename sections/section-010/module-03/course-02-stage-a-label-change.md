@@ -22,8 +22,6 @@ Step 4 matters because `warn` checks the objects you apply now, and the dry run 
 
 Create a namespace with a Deployment that does not meet Restricted. Save this as `namespace-stage-demo.yaml`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Namespace

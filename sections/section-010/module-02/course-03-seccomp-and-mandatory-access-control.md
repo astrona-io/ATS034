@@ -22,8 +22,6 @@ Baseline rejects `Unconfined`. A Pod without any profile passes Baseline. Restri
 
 Create a namespace for the examples. It has no labels for the moment:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl create namespace seccomp-demo
 ```

@@ -54,8 +54,6 @@ The diagram shows that the namespace labels only select the profile, and that th
 
 Start with a namespace that enforces Baseline. A server-side dry-run request goes through the full admission chain, including Pod Security Admission, but stores nothing. That makes it a safe way to test a policy.
 
-<!-- astrona:playground:renew -->
-
 Save this as `namespace-profiles-demo.yaml`:
 
 ```yaml

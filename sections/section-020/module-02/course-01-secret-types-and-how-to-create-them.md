@@ -26,8 +26,6 @@ The type does not encrypt anything. It is a label with rules: the API server che
 
 The validation is easiest to understand when it fails. Save this as `secret-bad-login.yaml`. It declares the type `kubernetes.io/basic-auth` but holds only a key named `token`:
 
-<!-- astrona:playground:renew -->
-
 ```yaml
 apiVersion: v1
 kind: Secret

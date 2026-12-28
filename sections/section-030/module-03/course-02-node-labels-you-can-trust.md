@@ -18,8 +18,6 @@ Labels in the protected prefix can only be set by a client with the right to upd
 
 NodeRestriction is enabled by default in current kubeadm clusters, but it is a flag of the API server, so check it. List the admission plugins from the API server Pod:
 
-<!-- astrona:playground:renew -->
-
 ```sh
 kubectl -n kube-system get pods -l component=kube-apiserver -o jsonpath='{.items[0].spec.containers[0].command}'
 ```
