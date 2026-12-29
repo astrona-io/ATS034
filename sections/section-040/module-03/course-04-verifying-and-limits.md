@@ -17,7 +17,7 @@ for agent_pod in $(kubectl -n kube-system get pods -l k8s-app=cilium -o name); d
 done
 ```
 
-Every agent must name the same protocol. For IPsec, `Errors` must be 0 on every node. For WireGuard, `Number of peers` must equal the number of other nodes. An agent that reports `Encryption: Disabled` did not load the setting, usually because it was not restarted.
+Every agent must name the same protocol. For IPsec, `Errors` must not rise on any node while requests cross the nodes. It can stay above 0 after a key change, because the count never goes back down. For WireGuard, `Number of peers` must equal the number of other nodes. An agent that reports `Encryption: Disabled` did not load the setting, usually because it was not restarted.
 
 The second layer is the kernel of each node. The same loop with the filtered `ip xfrm state` command shows which SPI each node uses:
 
@@ -57,7 +57,7 @@ Most failures show up in one of the checks above. This table links each symptom 
 | `Encryption: Disabled` on an agent | The agent did not restart after `helm upgrade` | Restart the DaemonSet and read the status again |
 | WireGuard `Number of peers` is too low | UDP 51871 is blocked between the nodes | Capture `udp port 51871` on both nodes |
 | The agent does not start with IPsec | The Secret is missing or in another namespace | `kubectl -n kube-system get secret cilium-ipsec-keys` and the agent log |
-| IPsec `Errors` rises, cross-node requests fail | The nodes hold different keys | Compare the SPI list on every node |
+| IPsec `Errors` keeps rising, cross-node requests fail | The nodes hold different keys | Compare the SPI list on every node |
 | The new SPI is missing after a rotation | The agent has not loaded the file yet | Wait up to two minutes and read the agent log |
 | Throughput is lower | Encryption uses CPU and adds a header to each packet | Measure before and after |
 
